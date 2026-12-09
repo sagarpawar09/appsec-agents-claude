@@ -1,0 +1,14 @@
+{
+  "_comment": "Commit as .claude/settings.json in each service repository so every developer who trusts the repo is prompted to install the AppSec plugin.",
+  "extraKnownMarketplaces": {
+    "appsec-agents-claude": {
+      "source": {
+        "source": "github",
+        "repo": "sagarpawar09/appsec-agents-claude"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "owasp-appsec@appsec-agents-claude": true
+  }
+}

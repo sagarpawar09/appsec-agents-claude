@@ -1,0 +1,35 @@
+# Example: run the OWASP secure-code-reviewer on every pull request.
+# Copy to .github/workflows/owasp-secure-review.yml in a service repo.
+# Requires an ANTHROPIC_API_KEY repository/org secret (or configure Bedrock/Vertex per the action's docs).
+# Pin actions to full commit SHAs in production (per the OWASP GitHub Actions Security Cheat Sheet);
+# version tags are shown here for readability.
+name: OWASP secure review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  secure-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          plugin_marketplaces: "https://github.com/sagarpawar09/appsec-agents-claude.git"
+          plugins: "owasp-appsec@appsec-agents-claude"
+          prompt: |
+            Run /owasp-appsec:secure-review on the changes in this pull request
+            (compare against origin/${{ github.base_ref }}).
+            Post a single PR comment containing the report. Do not modify files.
+          claude_args: "--allowedTools Read,Glob,Grep,Bash(git diff:*),Bash(git log:*),Bash(gh pr comment:*)"

@@ -1,0 +1,27 @@
+{
+  "name": "appsec-agents-claude",
+  "owner": {
+    "name": "sagarpawar09"
+  },
+  "metadata": {
+    "description": "Claude Code agents for secure software development, built on the OWASP Cheat Sheet Series (community project, not affiliated with OWASP).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "owasp-appsec",
+      "source": "./plugins/owasp-appsec",
+      "description": "A team of AppSec agents (architect, reviewer, secure coder, identity, API, DevSecOps, AI security, security testing) grounded in the OWASP Cheat Sheet Series.",
+      "version": "1.0.0",
+      "category": "security",
+      "tags": [
+        "security",
+        "owasp",
+        "appsec",
+        "threat-modeling",
+        "code-review",
+        "devsecops"
+      ]
+    }
+  ]
+}

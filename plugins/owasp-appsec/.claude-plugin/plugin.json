@@ -1,0 +1,20 @@
+{
+  "name": "owasp-appsec",
+  "version": "1.0.0",
+  "description": "Enterprise secure-development agent team grounded in the OWASP Cheat Sheet Series: threat modeling, secure design, secure code review, secure implementation, identity, API, DevSecOps/supply chain, AI/LLM security and security testing.",
+  "author": {
+    "name": "sagarpawar09",
+    "url": "https://github.com/sagarpawar09"
+  },
+  "homepage": "https://github.com/sagarpawar09/appsec-agents-claude",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "security",
+    "owasp",
+    "appsec",
+    "secure-sdlc",
+    "threat-modeling",
+    "code-review"
+  ],
+  "repository": "https://github.com/sagarpawar09/appsec-agents-claude"
+}
